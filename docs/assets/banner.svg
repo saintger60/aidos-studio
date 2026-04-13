@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f0abfc"/>
+    </linearGradient>
+    <pattern id="dotGrid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#bgGrad)"/>
+  <rect width="1200" height="400" fill="url(#dotGrid)"/>
+
+  <!-- Corner brackets -->
+  <g stroke="#22d3ee" stroke-width="2" fill="none" opacity="0.4">
+    <path d="M 48 48 L 48 96 M 48 48 L 96 48"/>
+    <path d="M 1152 48 L 1152 96 M 1152 48 L 1104 48"/>
+    <path d="M 48 352 L 48 304 M 48 352 L 96 352"/>
+    <path d="M 1152 352 L 1152 304 M 1152 352 L 1104 352"/>
+  </g>
+
+  <!-- Accent lines -->
+  <g stroke="url(#textGrad)" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M 80 200 L 180 200 L 200 180 L 260 180"/>
+    <path d="M 80 230 L 160 230 L 180 210 L 240 210"/>
+    <path d="M 1120 200 L 1020 200 L 1000 180 L 940 180"/>
+    <path d="M 1120 230 L 1040 230 L 1020 210 L 960 210"/>
+  </g>
+  <g fill="#a78bfa">
+    <circle cx="80" cy="200" r="4"/>
+    <circle cx="80" cy="230" r="4"/>
+    <circle cx="1120" cy="200" r="4"/>
+    <circle cx="1120" cy="230" r="4"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="180"
+        font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif"
+        font-size="80"
+        font-weight="800"
+        text-anchor="middle"
+        fill="url(#textGrad)"
+        letter-spacing="-4">DevOS Studio</text>
+
+  <!-- Subtitle (framework) -->
+  <text x="600" y="240"
+        font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif"
+        font-size="22"
+        font-weight="400"
+        text-anchor="middle"
+        fill="#cbd5e1"
+        letter-spacing="3">NEXT.JS 14+ WITH APP ROUTER</text>
+
+  <!-- Tagline -->
+  <text x="600" y="280"
+        font-family="'SF Mono', 'Menlo', 'Consolas', monospace"
+        font-size="13"
+        text-anchor="middle"
+        fill="#94a3b8"
+        letter-spacing="0.5">DevOS Studio — powered by DevOS</text>
+
+  <!-- Stats row -->
+  <g font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="13" fill="#94a3b8">
+    <text x="400" y="332" text-anchor="middle">
+      <tspan fill="#22d3ee" font-weight="700">nextjs</tspan>
+      <tspan dx="4">·</tspan>
+      <tspan dx="4">startup-mvp</tspan>
+    </text>
+    <text x="600" y="332" text-anchor="middle">
+      <tspan fill="#a78bfa" font-weight="700">powered by</tspan>
+    </text>
+    <text x="800" y="332" text-anchor="middle">
+      <tspan fill="#f0abfc" font-weight="700">DevOS</tspan>
+      <tspan dx="4">·</tspan>
+      <tspan dx="4">37 gate checks</tspan>
+    </text>
+  </g>
+
+  <line x1="100" y1="360" x2="1100" y2="360"
+        stroke="url(#textGrad)" stroke-width="1" opacity="0.3"/>
+</svg>

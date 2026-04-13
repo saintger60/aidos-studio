@@ -1,0 +1,20 @@
+{
+  "lastSession": {
+    "timestamp": "2026-04-13T17:32:19.083Z",
+    "lastTaskCompleted": null,
+    "lastTaskAttempted": null,
+    "status": "initialized",
+    "blockers": [],
+    "openQuestions": [
+      "Discovery not yet run — read CLAUDE.md Session Start section to trigger it"
+    ],
+    "workingSummary": "Fresh DevOS scaffold. Run discovery with user before first task.",
+    "brokenThings": [],
+    "uncommittedChanges": false
+  },
+  "sessionLock": {
+    "active": false,
+    "sessionId": null,
+    "startedAt": null
+  }
+}

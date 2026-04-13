@@ -1,0 +1,164 @@
+{
+  "projectName": "DevOS Studio",
+  "adapter": "nextjs",
+  "preset": "startup-mvp",
+  "framework": "Next.js 14+ with App Router",
+  "language": "TypeScript",
+  "layers": {
+    "ui": "components",
+    "app": "app",
+    "application": "application",
+    "domain": "domain",
+    "infrastructure": "infrastructure"
+  },
+  "layerRules": {
+    "ui": [
+      "infrastructure/",
+      "@/infrastructure/"
+    ],
+    "application": [
+      "components/",
+      "app/"
+    ],
+    "domain": [
+      "infrastructure/",
+      "components/"
+    ],
+    "infrastructure": [
+      "components/"
+    ]
+  },
+  "sourceExtensions": [
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx"
+  ],
+  "excludeDirs": [
+    "node_modules",
+    ".next",
+    ".git",
+    "__tests__",
+    "dist"
+  ],
+  "fileSizeLimits": {
+    "ui": 300,
+    "app": 400,
+    "application": 400,
+    "domain": 500,
+    "infrastructure": 400,
+    "css": 300
+  },
+  "fileSizeWhitelist": {},
+  "forbiddenPatterns": [
+    "console.log",
+    ": any"
+  ],
+  "forbiddenDomainImports": [
+    "fetch(",
+    "supabase",
+    "prisma",
+    "process.env"
+  ],
+  "forbiddenHttpClients": [
+    "axios",
+    "ky",
+    "node-fetch",
+    "got",
+    "superagent"
+  ],
+  "envExamplePath": ".env.example",
+  "integrationDocPath": "INTEGRATIONS.md",
+  "gateSteps": [
+    {
+      "name": "Governance Validation",
+      "cmd": "npx tsx /Users/saintger/devos/core/governance/validate.ts",
+      "env": {}
+    },
+    {
+      "name": "TypeScript Compilation",
+      "cmd": "npx tsc --noEmit",
+      "env": {}
+    },
+    {
+      "name": "Lint",
+      "cmd": "npm run lint",
+      "env": {},
+      "devSkip": true
+    },
+    {
+      "name": "Format Check",
+      "cmd": "npm run format:check",
+      "env": {},
+      "devSkip": true
+    },
+    {
+      "name": "Unit Tests",
+      "cmd": "npm test",
+      "env": {}
+    },
+    {
+      "name": "Production Build",
+      "cmd": "npm run build",
+      "env": {}
+    },
+    {
+      "name": "E2E Tests",
+      "cmd": "npx playwright test",
+      "env": {},
+      "e2eOnly": true,
+      "failHint": "Run: npx playwright install",
+      "devSkip": true
+    }
+  ],
+  "gateCommand": {
+    "full": "node node_modules/devos/core/scripts/gate.mjs",
+    "dev": "node node_modules/devos/core/scripts/gate.mjs --dev",
+    "fast": "node node_modules/devos/core/scripts/gate.mjs --fast"
+  },
+  "governance": {
+    "level": "standard",
+    "gateMode": "fast",
+    "maxRetries": 5,
+    "requirePlan": true,
+    "requireCompletionReport": true,
+    "requireDocSync": true,
+    "requireBugFixProtocol": true
+  },
+  "commitProtocol": {
+    "conventionalCommits": true,
+    "autoCommitOnPass": true,
+    "autoPush": true,
+    "requireHooks": true
+  },
+  "memory": {
+    "enabled": true,
+    "types": [
+      "user",
+      "feedback",
+      "project",
+      "reference"
+    ]
+  },
+  "docs": {
+    "requireChangelog": true,
+    "requireArchDocs": true,
+    "requireIntegrationDocs": true,
+    "requireEnvExample": true
+  },
+  "tokenEfficiency": {
+    "maxPromptChars": 12000,
+    "maxOutputChars": 10000,
+    "enforceInGate": false
+  },
+  "docGuardRules": [],
+  "devServerRestart": "kill -9 $(lsof -ti :3000) 2>/dev/null; sleep 1; npx next dev --port 3000 &",
+  "performanceRules": [
+    "New pages = Server Component by default",
+    "'use client' only on interactive leaf components",
+    "'use client' at page level is FORBIDDEN",
+    "New pages MUST have loading.tsx",
+    "Heavy library (>100KB) = next/dynamic lazy load REQUIRED",
+    "Route Groups: (app) authenticated, (auth) minimal layout"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DevOS Session State",
+  "description": "Runtime state between Claude Code sessions (see session-state-protocol.md)",
+  "type": "object",
+  "required": ["lastSession", "sessionLock"],
+  "properties": {
+    "lastSession": {
+      "type": "object",
+      "required": ["timestamp", "status"],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp of last session end"
+        },
+        "lastTaskCompleted": {
+          "type": ["string", "null"],
+          "description": "Task ID of the last fully-completed task (e.g. T3.1.2)"
+        },
+        "lastTaskAttempted": {
+          "type": ["string", "null"],
+          "description": "Task ID of the task in progress when session ended"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "blocked", "completed"]
+        },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Open blockers preventing progress"
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Questions awaiting user decision"
+        },
+        "workingSummary": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Human-readable summary of what's done and what's next"
+        },
+        "brokenThings": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Known broken features / regressions to fix before next commit"
+        },
+        "uncommittedChanges": {
+          "type": "boolean",
+          "description": "True if session ended with uncommitted work"
+        }
+      }
+    },
+    "sessionLock": {
+      "type": "object",
+      "required": ["active"],
+      "properties": {
+        "active": { "type": "boolean" },
+        "sessionId": { "type": ["string", "null"] },
+        "startedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    }
+  }
+}
