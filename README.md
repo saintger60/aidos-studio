@@ -80,7 +80,10 @@ npm install
 npm run dev
 ```
 
-Browser → [http://localhost:3000](http://localhost:3000) → dashboard açılır.
+Browser → [http://localhost:4747](http://localhost:4747) → dashboard açılır.
+
+> Port `4747` sabit (DevOS daemon port convention). `3000` kullanıyorsan çakışmaz.
+> Farklı port istersen: `npm run dev:default` veya `next dev -p <port>`.
 
 ### Adım 4 — Production build
 

@@ -1,11 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// Routes that do NOT require authentication
+// DevOS Studio runs locally. Auth is deferred to Phase 3 (cloud companion).
+// For now, all routes are public — no session guard. Security headers still
+// applied via next.config.js (CSP + HSTS + X-Frame-Options etc).
 const PUBLIC_ROUTES = new Set([
+  '/',
+  '/dashboard',
+  '/new',
+  '/adopt',
+  '/settings',
+  '/docs',
+  '/help',
   '/login',
   '/register',
   '/forgot-password',
+  '/api/intent',
   '/api/auth/login',
   '/api/auth/register',
   '/api/health',
@@ -16,6 +26,9 @@ const AUTH_ROUTES = new Set(['/login', '/register', '/forgot-password']);
 
 function isPublicRoute(pathname: string): boolean {
   if (PUBLIC_ROUTES.has(pathname)) return true;
+  // Dynamic project detail routes are public in local mode
+  if (pathname.startsWith('/project/')) return true;
+  if (pathname.startsWith('/api/')) return true;
   // Allow Next.js internals and static files
   if (pathname.startsWith('/_next/') || pathname.startsWith('/favicon')) {
     return true;

@@ -4,9 +4,10 @@
   "private": true,
   "description": "DevOS Studio — powered by DevOS",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 4747",
+    "dev:default": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 4747",
     "lint": "next lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
