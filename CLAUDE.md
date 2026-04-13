@@ -1,10 +1,10 @@
-# CLAUDE.md — DevOS Studio
+# CLAUDE.md — AIDOS Studio
 
-> DevOS binding rules. Read once, follow always.
+> AIDeveloperOS binding rules. Read once, follow always.
 
 ## 0. How This Project Works (ONEMLI)
 
-This project uses **DevOS Task Intent Router**. You do NOT need to
+This project uses **AIDeveloperOS Task Intent Router**. You do NOT need to
 pre-read protocols. When the user describes a task:
 
 1. **SessionStart hook** already briefed you on session state
@@ -39,10 +39,10 @@ covered territory, use `Grep` to find related protocols by keyword in
 
 ## Identity
 
-Project: DevOS Studio
+Project: AIDOS Studio
 Framework: Next.js 14+ with App Router
 Language: TypeScript
-DevOS: adapter=nextjs, preset=startup-mvp
+AIDeveloperOS: adapter=nextjs, preset=startup-mvp
 
 ## SESSION START (Her Oturum Basinda)
 
@@ -121,7 +121,7 @@ Kullanici yeni bir proje veya buyuk ozellik istediginde:
 1. plan.json'daki siradaki task'i al (dependency'leri kontrol et)
 2. SADECE o task'i implement et — fazlasini yapma
 3. Yasakli pattern kullanma: `console.log`, `: any`
-4. Dosya boyut limitine uy (layer bazli — devos.config.json'da)
+4. Dosya boyut limitine uy (layer bazli — aidos.config.json'da)
 5. Layer kurallarina uy (asagidaki Architecture Boundaries)
 ```
 

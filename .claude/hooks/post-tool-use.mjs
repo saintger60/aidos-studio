@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DevOS PostToolUse hook
+ * AIDeveloperOS PostToolUse hook
  *
  * Triggered after Write or Edit tools in Claude Code. Runs the gate in
  * silent mode; only emits output if violations are found, so the normal
@@ -14,7 +14,7 @@
  *   0 = PASS or skipped → silent
  *   2 = FAIL → output contains violation summary so Claude sees it
  *
- * Fallback: if validate.ts is not available (e.g. running inside DevOS
+ * Fallback: if validate.ts is not available (e.g. running inside AIDeveloperOS
  * source tree), the hook silently skips.
  */
 

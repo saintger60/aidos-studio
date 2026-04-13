@@ -7,10 +7,10 @@ import { CommandPalette } from '@/components/command-palette';
 import { StudioHeader } from '@/components/studio-header';
 
 export const metadata: Metadata = {
-  title: 'DevOS Studio',
+  title: 'AIDOS Studio',
 };
 
-// Server Component — reads local DevOS state via the application layer.
+// Server Component — reads local AIDeveloperOS state via the application layer.
 // No client-side fetching needed; the data source is the local daemon +
 // filesystem scan wrapped by listProjects().
 export default async function DashboardPage() {
@@ -31,7 +31,7 @@ export default async function DashboardPage() {
         <section className="mb-10">
           <h1 className="text-5xl font-bold tracking-tight">Your projects</h1>
           <p className="mt-2 text-muted-foreground text-lg">
-            {totals.all} projects managed by DevOS · {totals.healthy} healthy ·{' '}
+            {totals.all} projects managed by AIDeveloperOS · {totals.healthy} healthy ·{' '}
             {totals.warning} warning · {totals.critical} critical
           </p>
 
@@ -92,7 +92,7 @@ function EmptyState() {
       </svg>
       <h2 className="mt-6 text-2xl font-semibold">A clean slate</h2>
       <p className="mt-2 max-w-md text-muted-foreground">
-        Tell DevOS what you want to build or adopt an existing project to get
+        Tell AIDeveloperOS what you want to build or adopt an existing project to get
         started. The command palette (⌘K) is always a keystroke away.
       </p>
       <div className="mt-6 rounded-lg border border-border bg-muted/40 px-4 py-2 font-mono text-xs text-muted-foreground">

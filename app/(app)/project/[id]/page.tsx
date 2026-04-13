@@ -12,7 +12,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = await findProject(id);
-  return { title: project ? `${project.name} · DevOS Studio` : 'Project · DevOS Studio' };
+  return { title: project ? `${project.name} · AIDOS Studio` : 'Project · AIDOS Studio' };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {

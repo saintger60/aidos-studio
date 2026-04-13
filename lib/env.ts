@@ -1,7 +1,7 @@
 /**
  * Zod-validated environment variables — single source of truth for process.env.
  *
- * Rules (enforced by DevOS gate RAW_ENV_ACCESS):
+ * Rules (enforced by AIDeveloperOS gate RAW_ENV_ACCESS):
  * - NEVER read process.env.X outside this file or lib/config/*
  * - Add new vars here with a schema entry, then import { env } elsewhere.
  * - Fail-fast on startup if any required var is missing or malformed.

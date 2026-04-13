@@ -41,7 +41,7 @@ export const ProjectSchema = z.object({
   lastCommitMessage: z.string().nullable(),
   uncommittedChanges: z.boolean(),
 
-  // DevOS metadata
+  // AIDeveloperOS metadata
   adoptedAt: z.string().datetime().nullable(),
   adoptedFromExisting: z.boolean(),
 });

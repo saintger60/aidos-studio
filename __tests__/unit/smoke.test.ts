@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-describe('DevOS Studio smoke test', () => {
+describe('AIDOS Studio smoke test', () => {
   it('project is configured correctly', () => {
     expect(true).toBe(true);
   });

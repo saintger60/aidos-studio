@@ -29,7 +29,7 @@ export default function Header({ className }: HeaderProps) {
             href="/"
             className="flex items-center gap-2 font-bold text-foreground transition-colors hover:text-primary"
           >
-            <span className="text-lg">DevOS Studio</span>
+            <span className="text-lg">AIDOS Studio</span>
           </Link>
         </div>
 

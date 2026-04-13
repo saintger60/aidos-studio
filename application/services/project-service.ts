@@ -1,13 +1,13 @@
 import type { Project } from '@/domain/models/project';
 
 // Temporary mock data source. Will be replaced with a local filesystem
-// scanner + DevOS daemon query in a follow-up task. Contract matches
+// scanner + AIDeveloperOS daemon query in a follow-up task. Contract matches
 // the real implementation so swapping is a 1-file change.
 //
 // TODO(dashboard): replace with:
-//   - filesystem scan of ~/Documents/**/devos.config.json
-//   - parse each devos.config.json for stack info
-//   - shell out to `devos-migrate --json` for violation counts
+//   - filesystem scan of ~/Documents/**/aidos.config.json
+//   - parse each aidos.config.json for stack info
+//   - shell out to `aidos-migrate --json` for violation counts
 //   - read plan.json for migration progress
 
 const MOCK_PROJECTS: Project[] = [
@@ -39,7 +39,7 @@ const MOCK_PROJECTS: Project[] = [
   },
   {
     id: 'devos-studio',
-    name: 'DevOS Studio',
+    name: 'AIDOS Studio',
     path: '/Users/saintger/Documents/devos-studio',
     adapter: 'nextjs',
     framework: 'Next.js 14 + React',
@@ -60,7 +60,7 @@ const MOCK_PROJECTS: Project[] = [
 ];
 
 /**
- * Return all projects managed by DevOS on this machine.
+ * Return all projects managed by AIDeveloperOS on this machine.
  * In mock mode returns canned data; in production scans the filesystem.
  */
 export async function listProjects(): Promise<Project[]> {

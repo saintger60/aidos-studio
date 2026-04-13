@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * DevOS SessionStart hook
+ * AIDeveloperOS SessionStart hook
  *
- * Triggered when Claude Code opens a session in a DevOS project.
+ * Triggered when Claude Code opens a session in a AIDeveloperOS project.
  * Reads session-state.json and emits a compact briefing so the AI
  * doesn't need to manually read half a dozen files on every startup.
  *
@@ -12,7 +12,7 @@
  *   - blockers / open questions
  *   - uncommitted changes warning
  *
- * If no session-state.json exists (not a DevOS project), silent no-op.
+ * If no session-state.json exists (not a AIDeveloperOS project), silent no-op.
  */
 
 import { readFileSync, existsSync } from 'fs';

@@ -9,7 +9,7 @@ export function StudioHeader() {
           <Link
             href="/"
             className="group flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            aria-label="DevOS Studio home"
+            aria-label="AIDOS Studio home"
           >
             <span
               aria-hidden="true"
@@ -18,7 +18,7 @@ export function StudioHeader() {
               D
             </span>
             <span className="text-lg font-bold tracking-tight">
-              DevOS <span className="text-muted-foreground">Studio</span>
+              AIDeveloperOS <span className="text-muted-foreground">Studio</span>
             </span>
           </Link>
         </div>

@@ -7,10 +7,10 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: {
-    default: 'DevOS Studio',
-    template: `%s | DevOS Studio`,
+    default: 'AIDOS Studio',
+    template: `%s | AIDOS Studio`,
   },
-  description: 'DevOS Studio application',
+  description: 'AIDOS Studio application',
   robots: {
     index: isProduction,
     follow: isProduction,

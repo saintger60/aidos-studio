@@ -1,5 +1,5 @@
 {
-  "projectName": "DevOS Studio",
+  "projectName": "AIDOS Studio",
   "adapter": "nextjs",
   "preset": "startup-mvp",
   "framework": "Next.js 14+ with App Router",

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { StudioHeader } from '@/components/studio-header';
 
 export const metadata: Metadata = {
-  title: 'New Project · DevOS Studio',
+  title: 'New Project · AIDOS Studio',
 };
 
 export default function NewProjectPage() {
@@ -13,7 +13,7 @@ export default function NewProjectPage() {
       <main className="mx-auto max-w-3xl px-8 py-10">
         <h1 className="text-4xl font-bold tracking-tight">New project</h1>
         <p className="mt-2 text-muted-foreground">
-          Scaffold a new DevOS-managed project.
+          Scaffold a new AIDeveloperOS-managed project.
         </p>
         <div className="mt-8 rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground">
           <p className="text-sm">

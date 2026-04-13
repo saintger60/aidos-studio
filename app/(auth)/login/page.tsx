@@ -61,7 +61,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-bold tracking-tight">
-            Sign in to DevOS Studio
+            Sign in to AIDOS Studio
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Enter your credentials to access your account

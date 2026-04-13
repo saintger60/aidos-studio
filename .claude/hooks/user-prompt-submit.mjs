@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DevOS UserPromptSubmit hook
+ * AIDeveloperOS UserPromptSubmit hook
  *
  * Triggered on EVERY user message in Claude Code. Purpose:
  *   1. Route the user's task through cli/router.mjs (zero LLM tokens)
@@ -94,7 +94,7 @@ function main() {
 
   // Emit compact context injection
   console.log('\n<devos-router>');
-  console.log('For this task, the following DevOS protocols are most relevant.');
+  console.log('For this task, the following AIDeveloperOS protocols are most relevant.');
   console.log('Read the ones you need via the Skill tool or by opening the file:');
   console.log('');
   for (const m of parsed.matches) {

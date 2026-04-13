@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="DevOS Studio" width="100%"/>
+  <img src="docs/assets/banner.svg" alt="AIDOS Studio" width="100%"/>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-early--preview-f59e0b?style=flat-square" alt="Early preview"/>
   <img src="https://img.shields.io/badge/framework-Next.js%2014-22d3ee?style=flat-square" alt="Next.js 14"/>
   <img src="https://img.shields.io/badge/preset-startup--mvp-a78bfa?style=flat-square" alt="startup-mvp"/>
-  <img src="https://img.shields.io/badge/powered%20by-DevOS-f0abfc?style=flat-square" alt="Powered by DevOS"/>
+  <img src="https://img.shields.io/badge/powered%20by-AIDeveloperOS-f0abfc?style=flat-square" alt="Powered by AIDeveloperOS"/>
   <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square" alt="MIT License"/>
 </p>
 
 <p align="center">
   <strong>The command center for AI-driven development.</strong><br/>
-  One window. Every project. Every metric. One sentence, and DevOS does the rest.
+  One window. Every project. Every metric. One sentence, and AIDeveloperOS does the rest.
 </p>
 
 <p align="center">
@@ -26,11 +26,11 @@
 
 ## Ne bu?
 
-**DevOS Studio** bir AI geliştirici paneli. [DevOS](https://github.com/saintger60/DeveloperOS) çekirdeği üzerine masaüstü uygulama katmanı — bütün DevOS-yönetilen projelerin tek pencerede listelendiği, sağlık metrikleri, migration progress'i, gerçek zamanlı gate durumu ve en kritik: **⌘K tek cümle input → DevOS gerisini hallediyor**.
+**AIDOS Studio** bir AI geliştirici paneli. [AIDeveloperOS](https://github.com/saintger60/AIDeveloperOS) çekirdeği üzerine masaüstü uygulama katmanı — bütün AIDeveloperOS-yönetilen projelerin tek pencerede listelendiği, sağlık metrikleri, migration progress'i, gerçek zamanlı gate durumu ve en kritik: **⌘K tek cümle input → AIDeveloperOS gerisini hallediyor**.
 
 ### Fikir
 
-Developer terminal açıp `devos init`, `devos-adopt`, `devos-migrate` gibi komutları ezberlemek zorunda kalmıyor. Bunun yerine:
+Developer terminal açıp `aidos init`, `aidos-adopt`, `aidos-migrate` gibi komutları ezberlemek zorunda kalmıyor. Bunun yerine:
 
 1. Studio'yu açar
 2. Tüm projelerini card grid olarak görür
@@ -38,7 +38,7 @@ Developer terminal açıp `devos init`, `devos-adopt`, `devos-migrate` gibi komu
 4. **⌘K** basıp serbestçe yazar:
    - *"ben bir proje başlatmak istiyorum"*
    - *"arabulucu'da kaç critical violation kaldı?"*
-   - *"devos-migrate MIG.8'i çalıştır"*
+   - *"aidos-migrate MIG.8'i çalıştır"*
 5. Studio'nun intent classifier'ı niyeti çözer ve doğru akışa yönlendirir
 
 Hepsi **lokal çalışır**. Internet yok, telemetry yok, upload yok.
@@ -54,19 +54,19 @@ Hepsi **lokal çalışır**. Internet yok, telemetry yok, upload yok.
 | Node.js | 20+ | `node --version` |
 | npm | 10+ | `npm --version` |
 | Git | 2.35+ | `git --version` |
-| DevOS CLI | latest | `devos --version` |
+| AIDeveloperOS CLI | latest | `aidos --version` |
 
-### Adım 1 — DevOS CLI yükle
+### Adım 1 — AIDeveloperOS CLI yükle
 
-DevOS Studio çekirdeğe bağlanır. Önce core'u kur:
+AIDOS Studio çekirdeğe bağlanır. Önce core'u kur:
 
 ```bash
-gh repo clone saintger60/DeveloperOS ~/devos && ~/devos/install.sh
+gh repo clone saintger60/AIDeveloperOS ~/devos && ~/devos/install.sh
 ```
 
-Detay: [DevOS README](https://github.com/saintger60/DeveloperOS#install-one-liner)
+Detay: [AIDeveloperOS README](https://github.com/saintger60/AIDeveloperOS#install-one-liner)
 
-### Adım 2 — DevOS Studio kur
+### Adım 2 — AIDOS Studio kur
 
 ```bash
 git clone <this-repo-url> ~/devos-studio
@@ -82,7 +82,7 @@ npm run dev
 
 Browser → [http://localhost:4747](http://localhost:4747) → dashboard açılır.
 
-> Port `4747` sabit (DevOS daemon port convention). `3000` kullanıyorsan çakışmaz.
+> Port `4747` sabit (AIDeveloperOS daemon port convention). `3000` kullanıyorsan çakışmaz.
 > Farklı port istersen: `npm run dev:default` veya `next dev -p <port>`.
 
 ### Adım 4 — Production build
@@ -114,7 +114,7 @@ npm run tauri:build   # .dmg / .exe / .AppImage
 
 ### Ana ekran — Dashboard
 
-Tüm DevOS-yönetilen projeler card olarak listelenir. Her kart:
+Tüm AIDeveloperOS-yönetilen projeler card olarak listelenir. Her kart:
 
 - **Proje adı + framework**
 - **Health status** (healthy / warning / critical / unknown)
@@ -151,17 +151,17 @@ Bir karta tıklanınca: stack breakdown, gate status, violation severity, migrat
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│               DevOS Studio (Next.js 14)             │
+│               AIDOS Studio (Next.js 14)             │
 │   app/       → Dashboard, project detail, wizards   │
 │   components/  → ProjectCard, CommandPalette, UI    │
 │   domain/    → Project model (Zod-validated)        │
 │   application/ → listProjects, findProject         │
 │   app/api/intent  → deterministic classifier       │
-│   app/api/project → DevOS CLI spawners (Phase 1.5) │
+│   app/api/project → AIDeveloperOS CLI spawners (Phase 1.5) │
 └─────────────────────────────────────────────────────┘
                         ↕
 ┌─────────────────────────────────────────────────────┐
-│                  DevOS Core                         │
+│                  AIDeveloperOS Core                         │
 │   cli/init.mjs · router.mjs · validate.ts           │
 │   core/governance · core/planning · 232 protocols   │
 └─────────────────────────────────────────────────────┘
@@ -175,12 +175,12 @@ Bir karta tıklanınca: stack breakdown, gate status, violation severity, migrat
 
 ### Data flow
 
-1. **List projects** → filesystem scan (`~/Documents/**/devos.config.json`)
+1. **List projects** → filesystem scan (`~/Documents/**/aidos.config.json`)
 2. **Read gate** → `validate.ts` per project, parse output
 3. **Read plan** → `plan.json` for migration progress
-4. **Execute actions** → spawn `devos-adopt`, `devos-migrate`, `devos-wizard`
+4. **Execute actions** → spawn `aidos-adopt`, `aidos-migrate`, `aidos-wizard`
 
-Tüm I/O **lokal**. Hiçbir remote API yok. Studio kendi makinesindeki DevOS'u opere eder.
+Tüm I/O **lokal**. Hiçbir remote API yok. Studio kendi makinesindeki AIDeveloperOS'u opere eder.
 
 ---
 
@@ -192,7 +192,7 @@ Tüm I/O **lokal**. Hiçbir remote API yok. Studio kendi makinesindeki DevOS'u o
 - **Zod** (runtime validation at every boundary)
 - **Radix UI** (primitive components — Phase 1.5)
 - **xterm.js** (embedded terminal — Phase 2)
-- **DevOS governance** — 37 gate checks, 3 Claude Code hooks
+- **AIDeveloperOS governance** — 37 gate checks, 3 Claude Code hooks
 
 ---
 
@@ -210,7 +210,7 @@ devos-studio/
 │   ├── (auth)/             # Login (Phase 3)
 │   └── api/
 │       ├── intent/         # Command palette classifier ✓
-│       ├── project/        # CRUD over DevOS projects (Phase 1.5)
+│       ├── project/        # CRUD over AIDeveloperOS projects (Phase 1.5)
 │       └── health/
 ├── components/
 │   ├── project-card.tsx
@@ -223,9 +223,9 @@ devos-studio/
 ├── infrastructure/{api,db,auth}/
 ├── lib/env.ts                   # Zod env
 ├── __tests__/
-├── .devos/                      # 232 DevOS protocols
+├── .aidos/                      # 232 AIDeveloperOS protocols
 ├── .claude/                     # Claude Code hooks + settings
-└── devos.config.json
+└── aidos.config.json
 ```
 
 ---
@@ -233,14 +233,14 @@ devos-studio/
 ## Roadmap
 
 ### ✅ Phase 1 — MLP (bu commit)
-- [x] Scaffold with DevOS nextjs adapter
+- [x] Scaffold with AIDeveloperOS nextjs adapter
 - [x] Dashboard grid + project cards
 - [x] Command palette (⌘K) with deterministic intent classifier
 - [x] Dark mode toggle
 - [x] Gate baseline PASS (0 violations)
 
 ### 🚧 Phase 1.5 — Real data
-- [ ] Filesystem scanner for `~/Documents/**/devos.config.json`
+- [ ] Filesystem scanner for `~/Documents/**/aidos.config.json`
 - [ ] Live gate execution per card
 - [ ] `plan.json` parsing for migration progress
 - [ ] Git activity via `simple-git`
@@ -270,11 +270,11 @@ devos-studio/
 
 ---
 
-## DevOS ile yönetilmek
+## AIDeveloperOS ile yönetilmek
 
-Bu proje kendisi DevOS ile yönetilir:
+Bu proje kendisi AIDeveloperOS ile yönetilir:
 
-- **232 protocol** `.devos/` altında — router otomatik seçer
+- **232 protocol** `.aidos/` altında — router otomatik seçer
 - **37 gate check** her Edit sonrası otomatik (PostToolUse hook)
 - **3 Claude Code hook** — SessionStart briefing + UserPromptSubmit router + PostToolUse gate
 - **plan.json** — feature roadmap + migration tasks
@@ -295,16 +295,16 @@ git add -A && git commit -m "feat(scope): desc"
 ```
 
 Protected files (issue aç):
-- `devos.config.json` — governance config
-- `.devos/` — protocol library
+- `aidos.config.json` — governance config
+- `.aidos/` — protocol library
 - `CLAUDE.md` — AI instructions
 
 ---
 
 ## License
 
-[MIT](LICENSE) © 2026 DevOS Contributors.
+[MIT](LICENSE) © 2026 AIDeveloperOS Contributors.
 
 ---
 
-> **"DevOS ile yapılan ilk proje DevOS Studio'dur."**
+> **"AIDeveloperOS ile yapılan ilk proje AIDOS Studio'dur."**

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// DevOS Studio runs locally. Auth is deferred to Phase 3 (cloud companion).
+// AIDOS Studio runs locally. Auth is deferred to Phase 3 (cloud companion).
 // For now, all routes are public — no session guard. Security headers still
 // applied via next.config.js (CSP + HSTS + X-Frame-Options etc).
 const PUBLIC_ROUTES = new Set([

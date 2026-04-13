@@ -140,7 +140,7 @@ export function CommandPalette({ projects }: CommandPaletteProps) {
         className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-3 text-sm font-medium shadow-lg hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">⌘K</kbd>
-        <span>Tell DevOS what you want</span>
+        <span>Tell AIDeveloperOS what you want</span>
       </button>
     );
   }
@@ -160,7 +160,7 @@ export function CommandPalette({ projects }: CommandPaletteProps) {
         className="w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl"
       >
         <label htmlFor="command-palette-input" className="sr-only" id="command-palette-title">
-          Tell DevOS what you want
+          Tell AIDeveloperOS what you want
         </label>
         <div className="flex items-center gap-3 px-5 py-4">
           <span className="text-muted-foreground" aria-hidden="true">⌘K</span>
