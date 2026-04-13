@@ -3,161 +3,305 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/framework-Next.js%2014%2B%20with%20App%20Router-22d3ee?style=flat-square" alt="Next.js 14+ with App Router"/>
-  <img src="https://img.shields.io/badge/adapter-nextjs-a78bfa?style=flat-square" alt="nextjs"/>
-  <img src="https://img.shields.io/badge/preset-startup-mvp-f0abfc?style=flat-square" alt="startup-mvp"/>
-  <img src="https://img.shields.io/badge/powered%20by-DevOS-22d3ee?style=flat-square" alt="Powered by DevOS"/>
+  <img src="https://img.shields.io/badge/status-early--preview-f59e0b?style=flat-square" alt="Early preview"/>
+  <img src="https://img.shields.io/badge/framework-Next.js%2014-22d3ee?style=flat-square" alt="Next.js 14"/>
+  <img src="https://img.shields.io/badge/preset-startup--mvp-a78bfa?style=flat-square" alt="startup-mvp"/>
+  <img src="https://img.shields.io/badge/powered%20by-DevOS-f0abfc?style=flat-square" alt="Powered by DevOS"/>
+  <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square" alt="MIT License"/>
 </p>
 
 <p align="center">
-  <strong>DevOS Studio — powered by DevOS</strong>
+  <strong>The command center for AI-driven development.</strong><br/>
+  One window. Every project. Every metric. One sentence, and DevOS does the rest.
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#development">Development</a> ·
-  <a href="#deployment">Deployment</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="#install">Install</a> ·
+  <a href="#nasıl-kullanılır">Nasıl kullanılır</a> ·
+  <a href="#mimari">Mimari</a> ·
+  <a href="#roadmap">Roadmap</a>
 </p>
 
 ---
 
-## Quick start
+## Ne bu?
+
+**DevOS Studio** bir AI geliştirici paneli. [DevOS](https://github.com/saintger60/DeveloperOS) çekirdeği üzerine masaüstü uygulama katmanı — bütün DevOS-yönetilen projelerin tek pencerede listelendiği, sağlık metrikleri, migration progress'i, gerçek zamanlı gate durumu ve en kritik: **⌘K tek cümle input → DevOS gerisini hallediyor**.
+
+### Fikir
+
+Developer terminal açıp `devos init`, `devos-adopt`, `devos-migrate` gibi komutları ezberlemek zorunda kalmıyor. Bunun yerine:
+
+1. Studio'yu açar
+2. Tüm projelerini card grid olarak görür
+3. Bir projeye tıklar: gate durumu, migration task'ları, metric trends
+4. **⌘K** basıp serbestçe yazar:
+   - *"ben bir proje başlatmak istiyorum"*
+   - *"arabulucu'da kaç critical violation kaldı?"*
+   - *"devos-migrate MIG.8'i çalıştır"*
+5. Studio'nun intent classifier'ı niyeti çözer ve doğru akışa yönlendirir
+
+Hepsi **lokal çalışır**. Internet yok, telemetry yok, upload yok.
+
+---
+
+## Install
+
+### Ön-gereksinimler
+
+| Araç | Minimum | Kontrol |
+|------|---------|---------|
+| Node.js | 20+ | `node --version` |
+| npm | 10+ | `npm --version` |
+| Git | 2.35+ | `git --version` |
+| DevOS CLI | latest | `devos --version` |
+
+### Adım 1 — DevOS CLI yükle
+
+DevOS Studio çekirdeğe bağlanır. Önce core'u kur:
 
 ```bash
-# 1. Install dependencies
+gh repo clone saintger60/DeveloperOS ~/devos && ~/devos/install.sh
+```
+
+Detay: [DevOS README](https://github.com/saintger60/DeveloperOS#install-one-liner)
+
+### Adım 2 — DevOS Studio kur
+
+```bash
+git clone <this-repo-url> ~/devos-studio
+cd ~/devos-studio
 npm install
+```
 
-# 2. Copy env and fill in values
-cp .env.example .env
+### Adım 3 — Geliştirme modu
 
-# 3. Start the dev server
+```bash
 npm run dev
-
-# 4. Run the DevOS gate (before every commit)
-npm run gate:dev
 ```
 
-## Stack
+Browser → [http://localhost:3000](http://localhost:3000) → dashboard açılır.
 
-- **Framework:** Next.js 14+ with App Router
-- **Language:** TypeScript
-- **Platforms:** `web`
-- **DevOS preset:** `startup-mvp`
-
-## Architecture
-
-<p align="center">
-  <img src="docs/assets/architecture.svg" alt="DevOS Studio architecture" width="100%"/>
-</p>
-
-This project follows **Clean / Hexagonal architecture** with strict layer
-boundaries enforced by the DevOS governance gate:
-
-```
-presentation  → application  → domain  → infrastructure
-(UI, routing)   (use cases)    (models)   (DB, external I/O)
-```
-
-Layer rules are declared in `devos.config.json` and validated by
-`npm run gate:dev` on every edit. **Import violations are blocked at
-commit time.**
-
-```mermaid
-flowchart LR
-    A[Presentation] --> B[Application]
-    B --> C[Domain]
-    D[Infrastructure] --> C
-    B --> D
-    C -.no deps.-> C
-
-    style A fill:#0f172a,stroke:#22d3ee,color:#f8fafc
-    style B fill:#1e1b4b,stroke:#a78bfa,color:#f8fafc
-    style C fill:#2e1065,stroke:#f0abfc,color:#f8fafc
-    style D fill:#0f172a,stroke:#22d3ee,color:#f8fafc
-```
-
-## Development
-
-### Running tests
+### Adım 4 — Production build
 
 ```bash
-npm test                # full suite
-npm run gate:dev        # governance gate (fast)
-npm run gate            # governance gate (full, runs build + unit)
+npm run build
+npm start
 ```
 
-### Commit flow
+### (Opsiyonel) Native masaüstü app — Tauri
 
-Every commit goes through the DevOS pipeline:
-
-1. **DevOS gate** (37 checks: architecture, security, accessibility, AST)
-2. **TypeScript compile** (no emit)
-3. **Unit tests**
-4. **Production build**
-
-If any step fails, the commit is blocked. Fix and retry.
-
-### Using Claude Code
-
-This project is DevOS-enabled. When you open it in Claude Code:
-
-1. `SessionStart` hook briefs Claude on session state automatically
-2. `UserPromptSubmit` hook runs the DevOS task router and injects the top-5 most relevant protocols per task
-3. `PostToolUse` hook runs the gate silently after every file edit
-
-**You never manually run the gate or tell Claude which protocol to use.** Just describe what you want in plain language.
-
-Example:
-
-```
-> add a rate-limited login endpoint with zod validation
-```
-
-Claude reads only `runtime-validation`, `authentication-protocol`, `rate-limiting`, and `abuse-prevention` (selected automatically) and writes the feature. Gate runs after every edit.
-
-## Deployment
-
-Deploy to Vercel, Netlify, or Cloudflare Pages. A GitHub Actions workflow in `.github/workflows/` runs the CI suite on every push.
+Phase 2'de Tauri wrapper eklenecek. O zamana kadar web olarak çalışır. Rust kurulu olması gerekir:
 
 ```bash
-npm run build          # production build
-npm start              # serve production build
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source "$HOME/.cargo/env"
 ```
 
-## Project structure
+Sonra (Phase 2):
+
+```bash
+npm run tauri:dev     # native pencere
+npm run tauri:build   # .dmg / .exe / .AppImage
+```
+
+---
+
+## Nasıl kullanılır
+
+### Ana ekran — Dashboard
+
+Tüm DevOS-yönetilen projeler card olarak listelenir. Her kart:
+
+- **Proje adı + framework**
+- **Health status** (healthy / warning / critical / unknown)
+- **Violation sayısı** (severity breakdown)
+- **Migration progress bar** (varsa)
+- **Son commit zamanı**
+- **Uncommitted changes** göstergesi
+
+### ⌘K — Command Palette
+
+Her yerden `Cmd+K` (macOS) veya `Ctrl+K` (Windows/Linux).
+
+**Anladığı intent'ler:**
+
+| Yazdığın | Intent | Yapacağı |
+|----------|--------|----------|
+| "ben bir proje başlatmak istiyorum" | `new_project` | Scaffold wizard |
+| "mevcut projemi adopt et" | `adopt_existing` | Directory picker |
+| "arabulucu'yu aç" | `open_project` | Project detail |
+| "gate çalıştır" | `run_gate` | validate.ts tetikle |
+| "sıradaki migration task" | `run_migrate` | Next batch |
+| "metrikleri göster" | `query_metrics` | Dashboard |
+| "yardım" | `help` | Help page |
+
+Classifier **deterministik** (Turkish + English keyword matcher, zero LLM cost). Phase 2'de Claude API fallback eklenecek düşük confidence için.
+
+### Project detail
+
+Bir karta tıklanınca: stack breakdown, gate status, violation severity, migration progress, git activity, protocol usage telemetry.
+
+---
+
+## Mimari
+
+```
+┌─────────────────────────────────────────────────────┐
+│               DevOS Studio (Next.js 14)             │
+│   app/       → Dashboard, project detail, wizards   │
+│   components/  → ProjectCard, CommandPalette, UI    │
+│   domain/    → Project model (Zod-validated)        │
+│   application/ → listProjects, findProject         │
+│   app/api/intent  → deterministic classifier       │
+│   app/api/project → DevOS CLI spawners (Phase 1.5) │
+└─────────────────────────────────────────────────────┘
+                        ↕
+┌─────────────────────────────────────────────────────┐
+│                  DevOS Core                         │
+│   cli/init.mjs · router.mjs · validate.ts           │
+│   core/governance · core/planning · 232 protocols   │
+└─────────────────────────────────────────────────────┘
+                        ↕
+┌─────────────────────────────────────────────────────┐
+│              Your projects (filesystem)             │
+│   ~/Documents/arabulucu/   (adopted)                │
+│   ~/Documents/my-saas/     (scaffolded)             │
+└─────────────────────────────────────────────────────┘
+```
+
+### Data flow
+
+1. **List projects** → filesystem scan (`~/Documents/**/devos.config.json`)
+2. **Read gate** → `validate.ts` per project, parse output
+3. **Read plan** → `plan.json` for migration progress
+4. **Execute actions** → spawn `devos-adopt`, `devos-migrate`, `devos-wizard`
+
+Tüm I/O **lokal**. Hiçbir remote API yok. Studio kendi makinesindeki DevOS'u opere eder.
+
+---
+
+## Tech stack
+
+- **Next.js 14** (App Router, Server Components)
+- **React 18** + **TypeScript 5** (strict, `noUncheckedIndexedAccess`)
+- **Tailwind CSS** + 3-level design tokens
+- **Zod** (runtime validation at every boundary)
+- **Radix UI** (primitive components — Phase 1.5)
+- **xterm.js** (embedded terminal — Phase 2)
+- **DevOS governance** — 37 gate checks, 3 Claude Code hooks
+
+---
+
+## Proje yapısı
 
 ```
 devos-studio/
-├── app/              # routes, layouts, pages (Presentation)
-├── components/       # reusable UI components (Presentation)
-├── application/      # services, use cases (Application)
-├── domain/           # entities, value objects, Zod schemas (Domain)
-├── infrastructure/   # DB, auth, external API (Infrastructure)
-├── lib/              # env, utils
-├── __tests__/        # unit + integration tests
-├── .devos/           # 232 DevOS protocols (router-accessible)
-├── .claude/          # Claude Code hooks + settings
-├── devos.config.json # DevOS governance config
-├── plan.json         # project roadmap (task DAG)
-└── CLAUDE.md         # AI agent instructions
+├── app/
+│   ├── (app)/
+│   │   ├── dashboard/      # Main project grid
+│   │   ├── project/[id]/   # Project detail
+│   │   ├── new/            # Scaffold wizard
+│   │   ├── adopt/          # Adopt existing
+│   │   └── settings/       # Preferences
+│   ├── (auth)/             # Login (Phase 3)
+│   └── api/
+│       ├── intent/         # Command palette classifier ✓
+│       ├── project/        # CRUD over DevOS projects (Phase 1.5)
+│       └── health/
+├── components/
+│   ├── project-card.tsx
+│   ├── command-palette.tsx
+│   ├── studio-header.tsx
+│   ├── theme-toggle.tsx
+│   └── progress-bar.tsx
+├── application/services/project-service.ts
+├── domain/models/project.ts     # Zod-validated Project
+├── infrastructure/{api,db,auth}/
+├── lib/env.ts                   # Zod env
+├── __tests__/
+├── .devos/                      # 232 DevOS protocols
+├── .claude/                     # Claude Code hooks + settings
+└── devos.config.json
 ```
+
+---
+
+## Roadmap
+
+### ✅ Phase 1 — MLP (bu commit)
+- [x] Scaffold with DevOS nextjs adapter
+- [x] Dashboard grid + project cards
+- [x] Command palette (⌘K) with deterministic intent classifier
+- [x] Dark mode toggle
+- [x] Gate baseline PASS (0 violations)
+
+### 🚧 Phase 1.5 — Real data
+- [ ] Filesystem scanner for `~/Documents/**/devos.config.json`
+- [ ] Live gate execution per card
+- [ ] `plan.json` parsing for migration progress
+- [ ] Git activity via `simple-git`
+- [ ] Project detail page tabs
+
+### 🧪 Phase 2 — Tauri desktop wrapper
+- [ ] `npm run tauri:dev` native window
+- [ ] Tray icon + quick actions
+- [ ] Auto-updater
+- [ ] macOS / Windows / Linux builds
+
+### ✨ Phase 2.5 — Advanced
+- [ ] Embedded terminal (xterm.js + node-pty)
+- [ ] Claude API classifier fallback
+- [ ] Telemetry dashboard
+- [ ] Live migration runner
+
+### 🌐 Phase 3 — Cloud companion
+- [ ] Supabase auth
+- [ ] Cross-device sync
+- [ ] Team dashboard ($19/ay)
+
+### 🏢 Phase 4 — Enterprise
+- [ ] On-premise deployment
+- [ ] SCIM / SAML SSO
+- [ ] Private adapter marketplace
+
+---
+
+## DevOS ile yönetilmek
+
+Bu proje kendisi DevOS ile yönetilir:
+
+- **232 protocol** `.devos/` altında — router otomatik seçer
+- **37 gate check** her Edit sonrası otomatik (PostToolUse hook)
+- **3 Claude Code hook** — SessionStart briefing + UserPromptSubmit router + PostToolUse gate
+- **plan.json** — feature roadmap + migration tasks
+
+Her commit gate'den geçmek zorunda. Mevcut durum: **`GOVERNANCE: PASS (0 violations)`**.
+
+---
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full guide.
+```bash
+git checkout -b feat/<topic>
+# Claude Code aç — hooks otomatik fire eder
+# Task'ini yaz, router protocol seçer, gate otomatik doğrular
+npm run gate:dev     # manuel gate
+npm run build        # production build check
+git add -A && git commit -m "feat(scope): desc"
+```
 
-Short version:
+Protected files (issue aç):
+- `devos.config.json` — governance config
+- `.devos/` — protocol library
+- `CLAUDE.md` — AI instructions
 
-1. Create a branch: `git checkout -b feat/TICKET-short-description`
-2. Write code — Claude Code follows DevOS protocols automatically
-3. Gate passes automatically via PostToolUse hook
-4. Open a PR (max 400 lines)
-5. CI runs the full suite on Node 20 + 22
+---
 
 ## License
 
-Version 0.1.0 · Private repository
+[MIT](LICENSE) © 2026 DevOS Contributors.
 
-Built with [DevOS](https://github.com/saintger60/DeveloperOS) — the AI Developer Operating System.
+---
+
+> **"DevOS ile yapılan ilk proje DevOS Studio'dur."**
