@@ -6,16 +6,9 @@ import type { NextRequest } from 'next/server';
 // applied via next.config.js (CSP + HSTS + X-Frame-Options etc).
 const PUBLIC_ROUTES = new Set([
   '/',
-  '/dashboard',
-  '/new',
-  '/adopt',
-  '/settings',
-  '/docs',
-  '/help',
   '/login',
   '/register',
   '/forgot-password',
-  '/api/intent',
   '/api/auth/login',
   '/api/auth/register',
   '/api/health',
@@ -28,6 +21,8 @@ function isPublicRoute(pathname: string): boolean {
   if (PUBLIC_ROUTES.has(pathname)) return true;
   // Dynamic project detail routes are public in local mode
   if (pathname.startsWith('/project/')) return true;
+  // AIDOS per-project panel — always public, reads local fs only
+  if (pathname === '/aidos' || pathname.startsWith('/aidos/')) return true;
   if (pathname.startsWith('/api/')) return true;
   // Allow Next.js internals and static files
   if (pathname.startsWith('/_next/') || pathname.startsWith('/favicon')) {

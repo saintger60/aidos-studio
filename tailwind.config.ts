@@ -1,8 +1,7 @@
 import type { Config } from 'tailwindcss';
-import { fontFamily } from 'tailwindcss/defaultTheme';
 
 const config: Config = {
-  darkMode: ['selector', 'html[data-theme="dark"]'],
+  darkMode: 'class',
   content: [
     './app/**/*.{ts,tsx,mdx}',
     './components/**/*.{ts,tsx}',
@@ -12,57 +11,71 @@ const config: Config = {
     container: {
       center: true,
       padding: '2rem',
-      screens: {
-        '2xl': '1400px',
-      },
+      screens: { '2xl': '1280px' },
     },
     extend: {
       colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+        // Terminal palette — warm near-black + amber accent
+        bg: {
+          DEFAULT: 'hsl(var(--bg))',
+          raised: 'hsl(var(--bg-raised))',
+          panel: 'hsl(var(--bg-panel))',
         },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+        border: {
+          DEFAULT: 'hsl(var(--border))',
+          strong: 'hsl(var(--border-strong))',
         },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+        fg: {
+          DEFAULT: 'hsl(var(--fg))',
+          dim: 'hsl(var(--fg-dim))',
+          comment: 'hsl(var(--fg-comment))',
         },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+        amber: {
+          DEFAULT: 'hsl(var(--amber))',
+          bright: 'hsl(var(--amber-bright))',
+          dim: 'hsl(var(--amber-dim))',
         },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
+        syntax: {
+          keyword: 'hsl(var(--syntax-keyword))',
+          string: 'hsl(var(--syntax-string))',
+          number: 'hsl(var(--syntax-number))',
+          comment: 'hsl(var(--syntax-comment))',
+          punct: 'hsl(var(--syntax-punct))',
         },
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
+        traffic: {
+          red: '#FF6058',
+          yellow: '#FFBE2E',
+          green: '#28CA41',
         },
-      },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        state: {
+          ok: 'hsl(var(--state-ok))',
+          warn: 'hsl(var(--state-warn))',
+          err: 'hsl(var(--state-err))',
+        },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', ...fontFamily.sans],
+        mono: ['var(--font-jetbrains)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
+      },
+      fontSize: {
+        '2xs': ['10px', { lineHeight: '14px' }],
+      },
+      borderRadius: {
+        panel: '10px',
+        pill: '999px',
       },
       keyframes: {
+        'cursor-blink': {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
         'fade-in': {
           from: { opacity: '0', transform: 'translateY(4px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
+        'cursor-blink': 'cursor-blink 1s step-end infinite',
         'fade-in': 'fade-in 0.2s ease-out',
       },
     },

@@ -1,11 +1,20 @@
 /** @type {import("next").NextConfig} */
+const isDev = process.env.NODE_ENV !== "production";
+
+// Next.js dev mode uses eval() for Fast Refresh / HMR, so we MUST allow
+// 'unsafe-eval' in development — otherwise client components never hydrate
+// and every toggle / button silently dies. Production keeps the strict policy.
+const scriptSrc = isDev
+  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+  : "script-src 'self' 'unsafe-inline'";
+
 const securityHeaders = [
   {
     key: "Content-Security-Policy",
     // TODO: tighten per app — remove 'unsafe-inline' once nonce-based CSP is wired
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      scriptSrc,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https:",
       "font-src 'self' data:",

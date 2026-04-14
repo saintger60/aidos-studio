@@ -1,43 +1,44 @@
 import Link from 'next/link';
-import { ThemeToggle } from './theme-toggle';
+import { TrafficLights } from './ui/traffic-lights';
+import { LanguageToggle } from './aidos/language-toggle';
+import { getLocale } from '@/lib/aidos/i18n';
 
+/**
+ * Top bar for the AIDOS panel. Kept intentionally sparse — the real
+ * navigation lives in the per-page <TabNav>. Here we only show:
+ *   - The project breadcrumb (clickable, returns to panel root)
+ *   - The language toggle
+ *
+ * Any future globals (theme, help) go here so the tab nav stays focused.
+ */
 export function StudioHeader() {
+  const locale = getLocale();
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="group flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            aria-label="AIDOS Studio home"
-          >
-            <span
-              aria-hidden="true"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 font-bold text-white"
-            >
-              D
-            </span>
-            <span className="text-lg font-bold tracking-tight">
-              AIDeveloperOS <span className="text-muted-foreground">Studio</span>
-            </span>
-          </Link>
-        </div>
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3">
+        <Link
+          href="/aidos"
+          className="flex items-center gap-3 text-xs text-fg-dim hover:text-fg"
+          aria-label="AIDOS panel"
+        >
+          <TrafficLights />
+          <span className="font-medium">
+            ~/aidos-panel
+            <span className="ml-0.5 inline-block h-[1em] w-[0.5em] animate-cursor-blink bg-amber-bright align-text-bottom" />
+          </span>
+        </Link>
 
-        <nav className="flex items-center gap-1" aria-label="Primary">
-          <Link
-            href="/dashboard"
-            className="rounded-md px-3 py-1.5 text-sm font-medium hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        <div className="ml-auto flex items-center gap-2">
+          <a
+            href="https://github.com/saintger60/AIDeveloperOS"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-pill border border-border px-3 py-1 text-2xs text-fg-dim hover:border-border-strong hover:text-fg"
           >
-            Dashboard
-          </Link>
-          <Link
-            href="/settings"
-            className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            Settings
-          </Link>
-          <ThemeToggle />
-        </nav>
+            [ github ]
+          </a>
+          <LanguageToggle current={locale} />
+        </div>
       </div>
     </header>
   );
